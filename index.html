@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AgroSOS - Salvando a economia familiar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <h1>🌾 Agro<span>SOS</span></h1>
+            <div class="slogan">💙 "salvando a economia familiar"</div>
+        </div>
+        <div class="badge-dica" id="abrirPopupDicas">
+            💡 DICA RÁPIDA 🌱
+        </div>
+    </header>
+
+    <div class="dashboard">
+        <!-- Painel de Controle de Lucro -->
+        <div class="card">
+            <h2>📊 Controle de Lucro</h2>
+            <div class="form-group">
+                <label>🌽 Nome da cultura / produto</label>
+                <input type="text" id="produto" placeholder="Ex: Milho, Café, Alface" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>💰 Receita Total (R$)</label>
+                <input type="number" id="receita" step="0.01" placeholder="Valor arrecadado">
+            </div>
+            <div class="form-group">
+                <label>🧾 Custos Totais (R$)</label>
+                <input type="number" id="custo" step="0.01" placeholder="Insumos, transporte, etc">
+            </div>
+            <button class="btn" id="calcularLucroBtn">➕ Adicionar & Calcular Lucro</button>
+
+            <div class="info-lucro">
+                <span>📈 Lucro líquido dessa operação:</span>
+                <div class="valor-destaque" id="lucroExibido">R$ 0,00</div>
+                <small id="statusMsg" style="color:#2b6a4a;"></small>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; gap: 0.8rem; margin-top: 0.5rem;">
+                <button class="btn btn-secundario" id="limparFormBtn" style="width: 40%;">Limpar campos</button>
+                <button class="btn btn-secundario" id="limparHistoricoBtn" style="width: 60%; background:#f0f3f8;">🗑️ Apagar todo histórico</button>
+            </div>
+        </div>
+
+        <!-- Histórico de transações -->
+        <div class="card">
+            <h2>📋 Histórico de Safras</h2>
+            <div id="listaHistorico" class="historico-list">
+                <div style="text-align:center; color:#607d8b;">Nenhum registro ainda.<br>Adicione sua primeira produção!</div>
+            </div>
+            <div class="dicas-card">
+                <h3>🌿 Dica do Campo 🌿</h3>
+                <div id="dicaDinamica" class="dica-atual">
+                    Planeje o plantio conforme a estação das chuvas para reduzir custos de irrigação.
+                </div>
+                <button id="atualizarDicaBtn" class="btn btn-secundario" style="font-size:0.8rem; padding:0.4rem;">🔄 Nova dica para hoje</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        🌟 Site desenvolvido pelos alunos do 2º ano B do ensino médio do Colégio Jorge Queiroz Netto 🌟<br>
+        AgroSOS - tecnologia a favor da agricultura familiar.
+    </footer>
+</div>
+
+<!-- MODAL POPUP DE DICAS (atualização interativa) -->
+<div id="modalDicas" class="modal">
+    <div class="modal-conteudo">
+        <h3>📢 Dica AgroSOS 🌾</h3>
+        <div id="modalTextoDica" class="modal-dica-texto">
+            Dica em destaque aparecerá aqui
+        </div>
+        <button class="btn fechar-modal" id="fecharModalBtn">Fechar & Aproveitar</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
